@@ -5,6 +5,8 @@
   const err = document.getElementById('auth-error');
   const nextRaw = App.qs('next') || '/';
   const next = /^\/(?!\/)/.test(nextRaw) ? nextRaw : '/';
+  // Admins land straight on the dashboard (unless a specific ?next was given).
+  const dest = (user) => (!App.qs('next') && user && user.isAdmin ? '/admin' : next);
   function pwProblem(pw) {
     pw = String(pw || '');
     if (pw.length < 7) return 'Password must be at least 7 characters.';
@@ -35,7 +37,7 @@
   });
 
   if (App.me) {
-    location.href = next;
+    location.href = dest(App.me);
     return;
   }
   if (App.qs('verify') === 'bad') say('form-error', 'That confirmation link is invalid or was already used. Try signing in.');
@@ -98,7 +100,7 @@
         document.getElementById('resend').onclick = (ev) => (ev.preventDefault(), resend(email));
         return;
       }
-      location.href = next;
+      location.href = dest(r.user);
     } catch (ex) {
       App.busy(btn, false);
       if (window.turnstile && tsBox && App.config.turnstileSiteKey) {

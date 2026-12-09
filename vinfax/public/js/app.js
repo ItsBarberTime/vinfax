@@ -84,6 +84,7 @@
           ${c.packagesEnabled ? link('/packages', 'Packages') : ''}
           ${link('/support', 'Support')}
           ${me ? link('/account', 'My Reports') : ''}
+          ${me && me.isAdmin ? link('/admin', 'Admin') : ''}
         </nav>
         <div class="header-right">${right}
           <button class="menu-btn" aria-label="Menu" id="menu-btn">☰</button>
