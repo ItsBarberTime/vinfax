@@ -1,0 +1,63 @@
+# Render Blueprint — deploy this whole site by connecting the GitHub repo.
+# In Render: New + → Blueprint → pick your repo. It reads this file.
+services:
+  - type: web
+    name: vinfax
+    runtime: node
+    plan: starter            # "starter" (or higher) is required for a persistent disk.
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true         # push to GitHub → Render redeploys automatically.
+    disk:
+      # IMPORTANT: this keeps your database and uploaded report PDFs across deploys/restarts.
+      # Without a disk, Render wipes the filesystem on every deploy and you lose orders & files.
+      name: vinfax-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data          # db.json + report PDFs live on the persistent disk
+      - key: SITE_NAME
+        sync: false
+      - key: BASE_URL
+        sync: false               # set to your https Render URL or custom domain
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false               # set a STRONG password here before going live
+      - key: MANUAL_FULFILLMENT
+        value: "true"
+      - key: REPORT_ETA
+        value: 5–30 minutes
+      - key: NOTIFY_EMAIL
+        sync: false               # where "new payment / new message" alerts go
+      # ---- Payments (Stripe) ----
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # ---- Payments (PayPal, optional) ----
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_SECRET
+        sync: false
+      - key: PAYPAL_MODE
+        value: live
+      # ---- Email (SMTP) ----
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false

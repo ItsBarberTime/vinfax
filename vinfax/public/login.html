@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | VINFAX</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+  <div class="page-head"><div class="container center"><h1>Sign in</h1><p>Use your credits and see all your reports.</p></div></div>
+  <main class="container page-body">
+    <form onsubmit="return false" class="card auth-card" id="auth-form" data-mode="login">
+      <div id="auth-error" class="form-error hidden"></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <div id="turnstile" style="margin-bottom:14px"></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      <p class="center small muted" style="margin:16px 0 0">No account yet? <a href="/register" data-keep-next>Register</a></p>
+      <p class="center small muted" style="margin:6px 0 0"><a href="/reset-password">Forgot your password?</a></p>
+    </form>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order status | VINFAX</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+  <div class="page-head"><div class="container"><h1>Thanks for your order</h1><p>We're preparing everything for you.</p></div></div>
+  <main class="narrow page-body">
+    <div class="card" id="order-box"><div class="loading-block"><span class="spinner"></span> Confirming your payment…</div></div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script>
+  (async function () {
+    const App = await window.App.ready;
+    const box = document.getElementById('order-box');
+    const id = App.qs('id'), t = App.qs('t') || '', sid = App.qs('session_id') || '', demo = App.qs('demo');
+    let tries = 0;
+    const pp = App.qs('pp');
+    if (pp) {
+      box.innerHTML = pp === 'unpaid'
+        ? '<h2>Payment not completed</h2><p class="muted">PayPal did not finish the payment, so you were not charged. <a href="/">Try again</a>.</p>'
+        : `<h2>We couldn't confirm your PayPal payment</h2><p class="muted">If PayPal shows a charge, contact <a href="mailto:${App.esc(App.config.supportEmail)}">${App.esc(App.config.supportEmail)}</a> with order <b>${App.esc(id)}</b>.</p>`;
+      return;
+    }
+
+    async function poll() {
+      let o;
+      try {
+        o = (await App.api(`/orders/${encodeURIComponent(id || '')}?t=${encodeURIComponent(t)}&session_id=${encodeURIComponent(sid)}`)).order;
+      } catch (e) {
+        box.innerHTML = `<h2>Order not found</h2><p class="muted">If you were charged, contact <a href="mailto:${App.esc(App.config.supportEmail)}">${App.esc(App.config.supportEmail)}</a> and we'll sort it out.</p>`;
+        return;
+      }
+      const demoNote = demo ? '<div class="demo-banner">Demo payment — no money was charged.</div>' : '';
+
+      if (o.status === 'fulfilled' && o.type === 'single' && o.report) {
+        const link = `/report?id=${o.report.id}&t=${o.report.token}`;
+        box.innerHTML = `${demoNote}
+          <h2>Your report is ready ✓</h2>
+          <p class="muted">VIN <span class="mono">${App.esc(o.vin)}</span> · Paid ${App.money(o.amountCents)}</p>
+          <p class="small muted">Bookmark this page or copy the report link — it's your key to open the report again.${App.me ? ' It is also saved under My Reports.' : ''}</p>
+          <a class="btn btn-primary" href="${link}">Open report</a>`;
+        setTimeout(() => (location.href = link), 1500);
+        return;
+      }
+      if (o.status === 'awaiting_report') {
+        box.innerHTML = `${demoNote}
+          <h2>Order received ✓</h2>
+          <p class="muted">Order <b>${App.esc(o.id)}</b>${o.vin ? ` · VIN <span class="mono">${App.esc(o.vin)}</span>` : ''} · Paid ${App.money(o.amountCents)}</p>
+          <p>Your report is being prepared. We'll email it to you within <b>${App.esc(App.config.reportEta || 'a few minutes')}</b>.${App.me ? ' It will also appear under My Reports.' : ''}</p>
+          <p class="small muted">You can close this page — check your email${App.me ? ' or your account' : ''} shortly. This page updates automatically when it's ready.</p>`;
+        setTimeout(poll, 5000);
+        return;
+      }
+      if (o.status === 'delivered' && o.report) {
+        const dl = `/api/reports/${o.report.id}/file?t=${o.report.token}`;
+        box.innerHTML = `${demoNote}
+          <h2>Your report is ready ✓</h2>
+          <p class="muted">Order <b>${App.esc(o.id)}</b>${o.vin ? ` · VIN <span class="mono">${App.esc(o.vin)}</span>` : ''}</p>
+          <a class="btn btn-primary" href="${dl}" target="_blank" rel="noopener">Download report (PDF)</a>
+          <p class="small muted" style="margin-top:10px">We also emailed this to you. Keep the email to open it again.</p>`;
+        return;
+      }
+      if (o.status === 'fulfilled' && o.type === 'package') {
+        await App.refreshMe();
+        box.innerHTML = `${demoNote}
+          <h2>${o.credits} credits added ✓</h2>
+          <p class="muted">Paid ${App.money(o.amountCents)}. You now have <b>${App.me ? App.me.credits : o.credits}</b> credits. They never expire.</p>
+          <a class="btn btn-primary" href="/">Run a report</a>`;
+        return;
+      }
+      if (o.status === 'failed') {
+        box.innerHTML = `<h2>We hit a problem</h2>
+          <p class="muted">We couldn't deliver this order: ${App.esc(o.error || '')}</p>
+          <p>Questions? Contact <a href="mailto:${App.esc(App.config.supportEmail)}">${App.esc(App.config.supportEmail)}</a> with order <b>${App.esc(o.id)}</b> and we'll fix it or refund you.</p>`;
+        return;
+      }
+      tries++;
+      if (tries > 40) {
+        box.innerHTML = `<h2>Still waiting for payment confirmation</h2><p class="muted">This can take a minute. Refresh this page shortly. Order ID: <b>${App.esc(o.id)}</b></p>`;
+        return;
+      }
+      setTimeout(poll, 1500);
+    }
+    poll();
+  })();
+  </script>
+</body>
+</html>

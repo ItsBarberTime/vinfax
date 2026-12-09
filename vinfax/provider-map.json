@@ -1,0 +1,26 @@
+{
+  "_README": "Field map for a CUSTOM report provider (REPORT_PROVIDER=custom). Fill the right-hand values with the dot-paths from YOUR authorized provider's real JSON response, taken from their official docs. Every value is a path into that response. Delete a section your provider doesn't return. This example mirrors a VinAudit-style response; your provider will differ.",
+
+  "successPath": "success",
+  "errorPath": "error",
+  "availablePath": "success",
+  "reportId": "id",
+
+  "vehicle": {
+    "year": "attributes.year",
+    "make": "attributes.make",
+    "model": "attributes.model",
+    "trim": "attributes.trim",
+    "body": "attributes.style",
+    "engine": "attributes.engine",
+    "madeIn": "attributes.made_in"
+  },
+
+  "titles":    { "path": "titles",    "date": "date", "state": "state", "odometer": "meter", "unit": "meter_unit", "current": "current" },
+  "brands":    { "path": "checks",    "date": "date", "type": "brand_name", "source": "brander_name" },
+  "accidents": { "path": "accidents", "date": "date", "type": "type", "details": "description" },
+  "salvage":   { "path": "salvage",   "date": "date", "type": "type", "details": "primary_damage" },
+  "thefts":    { "path": "thefts",    "date": "date", "status": "theft_status" },
+  "liens":     { "path": "lien",      "date": "date", "type": "record_type" },
+  "sales":     { "path": "sale",      "date": "date", "type": "type" }
+}

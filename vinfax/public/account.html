@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | VINFAX</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+  <div class="page-head"><div class="container"><h1>My account</h1><p id="acct-email"></p></div></div>
+  <main class="container page-body">
+    <div class="grid grid-3">
+      <div class="card stat"><b id="acct-credits">–</b><span>Credits left</span></div>
+      <div class="card stat"><b id="acct-reports">–</b><span>Reports</span></div>
+      <div class="card stat" style="display:flex;flex-direction:column;justify-content:center;gap:8px">
+        <a class="btn btn-primary" href="/packages">Buy credits</a>
+        <a class="btn btn-outline" href="/">Run a report</a>
+      </div>
+    </div>
+
+    <div class="card report-section">
+      <h3>My reports</h3>
+      <div id="reports-list"><div class="loading-block"><span class="spinner"></span></div></div>
+    </div>
+
+    <div class="card report-section">
+      <h3>Order history</h3>
+      <div id="orders-list"><div class="loading-block"><span class="spinner"></span></div></div>
+    </div>
+
+    <div class="grid grid-2 report-section">
+      <form onsubmit="return false" class="card" id="pw-form">
+        <h3>Change password</h3>
+        <div id="pw-msg" class="hidden"></div>
+        <div class="field"><label for="pw-current">Current password</label><input class="input" id="pw-current" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="pw-next">New password</label><input class="input" id="pw-next" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn btn-dark" type="submit">Update password</button>
+      </form>
+      <div class="card">
+        <h3>Sign out</h3>
+        <p class="muted">Sign out of your account on this device.</p>
+        <button class="btn btn-outline" id="logout-btn">Sign out</button>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script>
+  (async function () {
+    const App = await window.App.ready;
+    const { esc, fmtDate, money } = App;
+    if (!App.me) { location.href = '/login?next=/account'; return; }
+    document.getElementById('acct-email').textContent = App.me.email;
+    document.getElementById('acct-credits').textContent = App.me.credits;
+    document.getElementById('logout-btn').onclick = App.logout;
+
+    const [{ reports }, { orders }] = await Promise.all([App.api('/reports'), App.api('/orders')]);
+    document.getElementById('acct-reports').textContent = reports.length;
+
+    document.getElementById('reports-list').innerHTML = reports.length
+      ? `<div class="table-wrap"><table class="data"><thead><tr><th>Vehicle</th><th>VIN</th><th>Date</th><th>Problems</th><th></th></tr></thead><tbody>${reports.map((r) => `
+          <tr><td><b>${esc(r.vehicle ? App.vehicleName(r.vehicle) : 'Vehicle report')}</b></td><td class="mono">${esc(r.vin || '')}</td><td>${fmtDate(r.createdAt)}</td>
+          <td>${r.kind === 'pdf' ? '<span class="badge">PDF</span>' : r.problemsFound ? `<span class="badge failed">${r.problemsFound} found</span>` : '<span class="badge fulfilled">None</span>'}</td>
+          <td><a class="btn btn-outline btn-sm" href="${r.kind === 'pdf' ? `/api/reports/${r.id}/file?t=${r.token}` : `/report?id=${r.id}&t=${r.token}`}"${r.kind === 'pdf' ? ' target="_blank" rel="noopener"' : ''}>${r.kind === 'pdf' ? 'Download' : 'Open'}</a></td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="empty">No reports yet. <a href="/">Run your first report</a>.</div>';
+
+    const pkgName = (id) => (App.config.packages.find((p) => p.id === id) || {}).name || id;
+    document.getElementById('orders-list').innerHTML = orders.length
+      ? `<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Item</th><th>Amount</th><th>Status</th></tr></thead><tbody>${orders.map((o) => `
+          <tr><td>${fmtDate(o.createdAt)}</td>
+          <td>${o.type === 'package' ? `${esc(pkgName(o.packageId))} package · ${o.credits} credits` : `Report <span class="mono">${esc(o.vin)}</span>`}</td>
+          <td>${money(o.amountCents)}</td><td><span class="badge ${esc(o.status)}">${esc(o.status)}</span></td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="empty">No orders yet.</div>';
+
+    document.getElementById('pw-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('pw-msg');
+      try {
+        await App.api('/auth/password', { current: document.getElementById('pw-current').value, next: document.getElementById('pw-next').value });
+        msg.className = 'form-ok';
+        msg.textContent = 'Password updated.';
+        e.target.reset();
+      } catch (ex) {
+        msg.className = 'form-error';
+        msg.textContent = ex.message;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

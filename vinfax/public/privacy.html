@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | VINFAX</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+  <div class="page-head"><div class="container"><h1>Privacy Policy</h1><p>Last updated: <span class="js-date"></span></p></div></div>
+  <main class="narrow page-body">
+    <div class="card legal">
+      <p><em>Template — have this reviewed by a lawyer before launch and update it to match how you actually run the business.</em></p>
+      <h2>What we collect</h2>
+      <ul>
+        <li><b>Account details:</b> your email address and a securely hashed password.</li>
+        <li><b>Searches:</b> the VINs and license plates you look up.</li>
+        <li><b>Orders:</b> what you bought, when, and the amount. Card payments are handled by Stripe; we never see or store your card number.</li>
+        <li><b>Messages:</b> anything you send us through the support form.</li>
+        <li><b>Technical data:</b> IP address and browser information used for security and rate limiting.</li>
+      </ul>
+      <h2>How we use it</h2>
+      <p>To run searches, deliver reports, manage your credits, prevent fraud and abuse, answer support requests and meet legal obligations. We don't sell your personal information.</p>
+      <h2>Who we share it with</h2>
+      <p>Service providers that help us run the site: our vehicle data providers (they receive the VIN or plate you search), our payment processor (Stripe), our hosting provider and, if enabled, our email provider.</p>
+      <h2>Cookies</h2>
+      <p>We use one essential cookie to keep you signed in. We don't use advertising cookies.</p>
+      <h2>Retention</h2>
+      <p>We keep account and order records for as long as your account is open and as long as required for tax and accounting purposes.</p>
+      <h2>Your choices</h2>
+      <p>You can ask us to access, correct or delete your personal information by contacting us at <a class="js-mail" href="#"></a>.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a class="js-mail" href="#"></a>.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script src="/js/legal.js"></script>
+</body>
+</html>

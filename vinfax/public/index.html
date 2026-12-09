@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle History Reports from $4.99 | VINFAX</title>
+  <meta name="description" content="Instant vehicle history reports for used cars in the USA for $4.99, plus free auction history. Search by VIN or license plate.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="home">
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-logo"><img src="/img/logo.svg" alt=""></div>
+      <div class="hero-auth" id="hero-auth"><a href="/login">Sign In</a><a href="/register">Get Started</a></div>
+      <h1>Instant VIN History Reports</h1>
+      <p class="lead">Get instant vehicle history reports for just <b id="hero-price">$4.99</b>, plus free auction history reports.</p>
+      <div class="offer-badge hidden" id="offer-badge"></div>
+
+      <div class="lookup" id="lookup">
+        <form id="vin-form" autocomplete="off">
+          <label for="vin-input">Search by VIN</label>
+          <div class="search-row">
+            <div class="vin-wrap">
+              <input class="input vin" id="vin-input" name="vin" maxlength="20" placeholder="Enter VIN Number" aria-label="VIN" required>
+              <button type="button" class="scan-btn" id="scan-btn" title="Scan VIN barcode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+                Scan
+              </button>
+            </div>
+            <button class="btn btn-primary" type="submit">🔍 Lookup</button>
+          </div>
+        </form>
+        <div class="or">OR</div>
+        <form onsubmit="return false" id="plate-form" autocomplete="off">
+          <label for="plate-input">Search by US License Plate</label>
+          <div class="search-row">
+            <input class="input vin" id="plate-input" maxlength="10" placeholder="Enter Plate" aria-label="Plate number" required>
+            <select class="input" id="state-select" aria-label="State"><option value="">Select State</option></select>
+            <button class="btn btn-primary" type="submit">🔍 Lookup</button>
+          </div>
+        </form>
+        <div id="search-error" class="form-error hidden"></div>
+      </div>
+
+      <div id="results" class="hidden"></div>
+
+      <div class="pay-logos" id="pay-logos"><span class="visa">VISA</span><span class="mc">mastercard</span><span class="stripe">stripe</span><span class="pp hidden" id="pp-logo">PayPal</span></div>
+      <div class="secure-line"><span>🔒 Secure SSL Encryption</span><span>🛡 Guaranteed Safe Checkout</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>What's in a report</h2>
+        <p class="muted">Data from state title agencies, insurers and junk/salvage yards across the US.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card feature"><div class="ico">📄</div><h3>Title history &amp; brands</h3><p>Every title record and brand like salvage, rebuilt, flood, lemon or junk.</p></div>
+        <div class="card feature"><div class="ico">💥</div><h3>Accident records</h3><p>Reported accidents and damage events tied to the VIN.</p></div>
+        <div class="card feature"><div class="ico">🧭</div><h3>Odometer readings</h3><p>Mileage at each title event, with rollback warnings.</p></div>
+        <div class="card feature"><div class="ico">🚨</div><h3>Theft records</h3><p>Stolen and recovered vehicle records.</p></div>
+        <div class="card feature"><div class="ico">🏦</div><h3>Liens &amp; sales</h3><p>Lien records and changes of ownership.</p></div>
+        <div class="card feature"><div class="ico">🔨</div><h3>Free auction history</h3><p>Past auction sales with damage, mileage and sale details.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title"><h2>How it works</h2></div>
+      <div class="grid grid-3 steps">
+        <div class="step"><div class="num">1</div><h3>Enter a VIN or plate</h3><p class="muted">Type it in, or scan the barcode with your phone camera.</p></div>
+        <div class="step"><div class="num">2</div><h3>See what's available</h3><p class="muted">We check which reports exist for that vehicle — for free.</p></div>
+        <div class="step"><div class="num">3</div><h3>Get your report instantly</h3><p class="muted">Pay once or use a credit. Your report opens right away.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Checking lots of cars?</h2>
+      <p class="muted">Buy a package and pay as little as <b>$1.00 per report</b>. Credits never expire.</p>
+      <a class="btn btn-dark" href="/packages">See packages</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="narrow">
+      <div class="section-title"><h2>Questions</h2></div>
+      <details class="faq"><summary>Where do I find the VIN?</summary><p>Look through the windshield at the driver-side corner of the dashboard, on the sticker inside the driver's door jamb, or on the title, registration or insurance card.</p></details>
+      <details class="faq"><summary>Where does the data come from?</summary><p>Reports use data from the National Motor Vehicle Title Information System (NMVTIS) and other sources such as insurers, junk and salvage yards and auctions, supplied by approved data providers.</p></details>
+      <details class="faq"><summary>Is this a CARFAX report?</summary><p>No. We're an independent service and aren't affiliated with CARFAX or AutoCheck. Our reports come from our own licensed data providers.</p></details>
+      <details class="faq"><summary>Do credits expire?</summary><p>No. Package credits never expire, and each credit gets you one full report.</p></details>
+      <details class="faq"><summary>What if a report isn't available?</summary><p>We check availability before you pay. If a report can't be delivered after payment, we'll add a credit to your account or refund you.</p></details>
+    </div>
+  </section>
+
+  <section class="container" id="support-slot"></section>
+
+  <div class="modal hidden" id="scan-modal">
+    <div class="modal-box">
+      <h3>Scan VIN barcode <button class="modal-close" id="scan-close" aria-label="Close">×</button></h3>
+      <div id="scanner-view"></div>
+      <p class="small muted" style="margin-top:10px">Point your camera at the VIN barcode on the door jamb or windshield.</p>
+      <label class="btn btn-outline btn-block" style="margin:0">Or upload a photo<input type="file" accept="image/*" id="scan-file" hidden></label>
+      <div id="scan-msg" class="small muted" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service | VINFAX</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage">
+<svg class="pl-donut" viewBox="0 0 200 200" aria-hidden="true"><g id="pl-smoke"></g>
+<g id="pl-car"><rect x="-13" y="-7.5" width="26" height="15" rx="4.5" fill="#fff"/><rect x="2" y="-6" width="6.5" height="12" rx="2" fill="#2349a8"/><rect x="-10" y="-5.5" width="4" height="11" rx="1.5" fill="#2349a8"/><rect x="-5" y="-5.5" width="6" height="11" rx="1" fill="#e9eefb"/></g></svg>
+<div class="pl-cap">VINFAX</div></div></div>
+<script>(function(){var h=document.documentElement;function ready(){h.classList.add('page-ready')}
+if(document.readyState==='complete'){setTimeout(ready,600)}else{window.addEventListener('load',function(){setTimeout(ready,500)})}
+setTimeout(ready,5000);
+var NS='http://www.w3.org/2000/svg',sm=document.getElementById('pl-smoke'),car=document.getElementById('pl-car'),puffs=[],last=0,t0=performance.now(),run=false;
+function frame(now){var a=(now-t0)/1500*Math.PI*2,x=100+58*Math.cos(a),y=100+58*Math.sin(a),hd=a+Math.PI/2+0.5;
+car.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(hd*180/Math.PI).toFixed(1)+')');
+if(now-last>12){last=now;var rx=x-Math.cos(hd)*11+(Math.random()-.5)*6,ry=y-Math.sin(hd)*11+(Math.random()-.5)*6,c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',rx.toFixed(1));c.setAttribute('cy',ry.toFixed(1));c.setAttribute('fill','#fff');sm.appendChild(c);puffs.push({el:c,b:now,r:2+Math.random()*2.5})}
+for(var i=puffs.length-1;i>=0;i--){var p=puffs[i],k=(now-p.b)/1300;if(k>=1){p.el.remove();puffs.splice(i,1);continue}
+p.el.setAttribute('r',(p.r+k*6).toFixed(2));p.el.setAttribute('opacity',((1-k)*(1-k)*.6).toFixed(3))}
+if(h.classList.contains('page-ready')&&now-hid>600){run=false;return}requestAnimationFrame(frame)}
+var hid=0;new MutationObserver(function(){if(h.classList.contains('page-ready'))hid=performance.now();else start()}).observe(h,{attributes:true,attributeFilter:['class']});
+function start(){if(!run){run=true;requestAnimationFrame(frame)}}start();
+window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
+window.addEventListener('beforeunload',function(){h.classList.remove('page-ready')});}());</script>
+
+
+  <header id="site-header"></header>
+  <div class="page-head"><div class="container"><h1>Terms of Service</h1><p>Last updated: <span class="js-date"></span></p></div></div>
+  <main class="narrow page-body">
+    <div class="card legal">
+      <p><em>Template — have this reviewed by a lawyer before launch.</em></p>
+      <h2>1. The service</h2>
+      <p><span class="js-site"></span> provides vehicle history reports and auction history using data from third-party providers, including NMVTIS-approved data providers. We are an independent service and are not affiliated with CARFAX, AutoCheck or any vehicle manufacturer.</p>
+      <h2>2. No guarantee of complete history</h2>
+      <p>Reports only include events that were reported to our data sources. Some accidents, damage, repairs and other events are never reported. A report is not a substitute for a professional inspection. We are not responsible for decisions you make based on a report.</p>
+      <h2>3. Purchases and credits</h2>
+      <p>Prices are shown before you pay. Package credits are a one-time purchase, never expire and are not transferable or redeemable for cash. One credit equals one vehicle history report.</p>
+      <h2>4. Refunds</h2>
+      <p>If we can't deliver a report you paid for, we'll add a credit to your account or refund the purchase. Delivered reports are not refundable.</p>
+      <h2>5. Acceptable use</h2>
+      <p>You agree to use reports only for lawful purposes permitted by the Driver's Privacy Protection Act (DPPA) and other applicable laws. You may not resell, scrape or automate access to the service without our written permission.</p>
+      <h2>6. Accounts</h2>
+      <p>Keep your password secure. You're responsible for activity on your account. We may suspend accounts that abuse the service.</p>
+      <h2>7. Limitation of liability</h2>
+      <p>To the extent allowed by law, our total liability for any claim is limited to the amount you paid us in the 12 months before the claim.</p>
+      <h2>8. Contact</h2>
+      <p>Questions about these terms: <a class="js-mail" href="#"></a>.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/app.js"></script>
+  <script src="/js/legal.js"></script>
+</body>
+</html>

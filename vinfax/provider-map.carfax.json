@@ -1,0 +1,18 @@
+{
+  "_README": "Field map for the CARFAX provider (REPORT_PROVIDER=carfax). This is EMPTY on purpose: CARFAX's real response format is not public and must not be guessed. If you ever obtain a genuine CARFAX agreement and API docs, fill each value below with the dot-path into CARFAX's actual JSON response, exactly as their docs specify. Until then this provider reports 'not configured' and the site uses whichever provider you did set up. See CARFAX-INTEGRATION.md.",
+
+  "successPath": "",
+  "errorPath": "",
+  "availablePath": "",
+  "reportId": "",
+
+  "vehicle": { "year": "", "make": "", "model": "", "trim": "", "body": "", "engine": "", "madeIn": "" },
+
+  "titles":    { "path": "", "date": "", "state": "", "odometer": "", "unit": "", "current": "" },
+  "brands":    { "path": "", "date": "", "type": "", "source": "" },
+  "accidents": { "path": "", "date": "", "type": "", "details": "" },
+  "salvage":   { "path": "", "date": "", "type": "", "details": "" },
+  "thefts":    { "path": "", "date": "", "status": "" },
+  "liens":     { "path": "", "date": "", "type": "" },
+  "sales":     { "path": "", "date": "", "type": "" }
+}
