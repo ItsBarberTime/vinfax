@@ -352,7 +352,7 @@ a { color: var(--accent-2); }
 .lookup #state-select { flex: 0 0 200px; max-width: 200px !important; }
 @media (max-width: 620px) { .lookup #state-select { flex: 1 1 0; max-width: none !important; } }
 .input.vin::placeholder { text-transform: none; letter-spacing: 0; font-family: var(--font); }
-.home .header-right a[href="/login"], .home .header-right a[href="/register"] { display: none; }
+.home .header-right a[href="/login"], .home .header-right a[href="/register"] { display: inline-flex; }
 
 /* ================= Page transition loader (donut drift) ================= */
 #page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#2349a8;
