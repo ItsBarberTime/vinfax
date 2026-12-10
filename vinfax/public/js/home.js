@@ -100,15 +100,15 @@
     if (h.status === 'available') {
       if (d.owned) histAction = `<a class="btn btn-green btn-pill" href="/report?id=${d.owned.id}&t=${d.owned.token}">View report</a>`;
       else if (me && me.credits > 0) histAction = `<button class="btn btn-primary btn-pill" id="use-credit">Use 1 credit</button>`;
-      else {
+      else if (!me) {
+        // An account is required before ordering a report.
+        const next = encodeURIComponent('/?vin=' + d.vin);
+        histAction = `<a class="btn btn-primary btn-pill" href="/register?next=${next}">Create account</a>`;
+        extra = `<div class="rc-extra">Create a free account to get this report${
+          cfg.pricing.introCents > 0 ? ` — new accounts pay just ${money(cfg.pricing.introCents)} for their first one` : ''
+        }. Already have one? <a href="/login?next=${next}">Sign in</a>.</div>`;
+      } else {
         histAction = (h.intro ? `<s class="muted small">${money(cfg.pricing.singleCents)}</s>` : '') + payButtons(priceText);
-        if (!me) {
-          extra = `<div class="rc-extra">
-            <input class="input" id="guest-email" type="email" placeholder="Email for your report link (recommended)">
-            <div style="margin-top:8px">Have credits? <a href="/login?next=${encodeURIComponent('/?vin=' + d.vin)}">Sign in</a>${
-              cfg.pricing.introCents > 0 ? ` · New? <a href="/register?next=${encodeURIComponent('/?vin=' + d.vin)}">Get Started</a> and pay ${money(cfg.pricing.introCents)} for your first report` : ''
-            }</div></div>`;
-        }
       }
     }
     const aucAction = a.status === 'available' ? `<a class="btn btn-dark btn-pill" href="/auctions?vin=${d.vin}">View free</a>` : '';
