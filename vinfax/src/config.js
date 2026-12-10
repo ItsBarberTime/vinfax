@@ -94,7 +94,9 @@ const config = {
     host: env.SMTP_HOST || '',
     port: num(env.SMTP_PORT, 587),
     user: env.SMTP_USER || '',
-    pass: env.SMTP_PASS || '',
+    // Gmail shows app passwords as "abcd efgh ijkl mnop" but auth fails if the
+    // spaces are included, so strip all whitespace to be safe.
+    pass: String(env.SMTP_PASS || '').replace(/\s+/g, ''),
     from: env.MAIL_FROM || 'no-reply@example.com',
   },
   // Brevo HTTP email API — used instead of SMTP when BREVO_API_KEY is set.

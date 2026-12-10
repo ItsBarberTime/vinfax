@@ -9,6 +9,8 @@ if (config.smtp.host) {
     port: config.smtp.port,
     secure: config.smtp.port === 465,
     auth: config.smtp.user ? { user: config.smtp.user, pass: config.smtp.pass } : undefined,
+    // Port 587 uses STARTTLS; require it so we never fall back to plaintext.
+    requireTLS: config.smtp.port !== 465,
     // Fail fast instead of hanging if the host blocks outbound SMTP (e.g. Render).
     connectionTimeout: 10000,
     greetingTimeout: 8000,
@@ -76,10 +78,11 @@ async function send({ to, subject, text, html, attachments }) {
     return false;
   }
   try {
-    await transport.sendMail({ from: config.smtp.from, to, subject, text, html: html || wrap(`<p>${esc(text).replace(/\n/g, '<br>')}</p>`), attachments });
+    const info = await transport.sendMail({ from: config.smtp.from, to, subject, text, html: html || wrap(`<p>${esc(text).replace(/\n/g, '<br>')}</p>`), attachments });
+    console.log('[mail] sent:', subject, '->', to, info && info.response ? `(${info.response})` : '');
     return true;
   } catch (e) {
-    console.error('[mail] failed:', e.message);
+    console.error('[mail] failed:', e.code || '', e.message, e.response || '');
     return false;
   }
 }
