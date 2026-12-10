@@ -357,7 +357,7 @@ router.post('/reports/lookup', limit({ name: 'lookup', max: 5 }), (req, res) => 
 });
 
 // ---------- Checkout ----------
-router.post('/checkout/single', limit({ name: 'checkout', max: 15 }), async (req, res) => {
+router.post('/checkout/single', auth.requireUser, limit({ name: 'checkout', max: 15 }), async (req, res) => {
   const vin = readVin(req.body?.vin, res);
   if (!vin) return;
   if (config.features.history === 'off') return res.status(503).json({ error: 'Reports are not available right now.' });
