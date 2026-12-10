@@ -10,7 +10,18 @@ const first = (o, keys) => {
 };
 
 function normalizeLot(o) {
-  const imgs = first(o, ['images', 'photos', 'pictures', 'image_urls']);
+  // Different auction APIs name the photo field differently and may return
+  // strings, objects, or http URLs. Handle all of those.
+  const raw = first(o, [
+    'images', 'photos', 'pictures', 'image_urls', 'imageUrls', 'lot_images', 'lotImages',
+    'image', 'img', 'image_url', 'imageUrl', 'photo', 'link_img_hd', 'link_img_small', 'image_small',
+  ]);
+  const toUrl = (x) => (typeof x === 'string' ? x : x ? (x.url || x.link || x.src || x.href || x.image || x.full || '') : '');
+  const images = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+    .map(toUrl)
+    .map((u) => String(u).trim().replace(/^http:\/\//i, 'https://'))
+    .filter((u) => /^https:\/\//i.test(u))
+    .slice(0, 12);
   return {
     date: String(first(o, ['date', 'sale_date', 'saleDate', 'auction_date'])).slice(0, 10),
     auction: first(o, ['auction', 'auction_name', 'source', 'seller']),
