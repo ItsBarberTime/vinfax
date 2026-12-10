@@ -32,7 +32,7 @@ function normalizeLot(o) {
     title: first(o, ['title', 'title_type', 'document', 'doc_type']),
     status: first(o, ['status', 'sale_status']) || 'Sold',
     price: Number(first(o, ['price', 'final_bid', 'sale_price', 'finalBid'])) || null,
-    images: (Array.isArray(imgs) ? imgs : []).filter((u) => /^https:\/\//.test(String(u))).slice(0, 12),
+    images,
   };
 }
 
