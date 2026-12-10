@@ -39,8 +39,9 @@ window.addEventListener('beforeunload',function(){h.classList.remove('page-ready
       <div class="field"><label for="phone">Phone number</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="email2">Confirm email</label><input class="input" id="email2" name="email2" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
-        <div class="help" id="pw-rules" style="font-size:.82rem;margin-top:6px;color:var(--muted)">At least 7 characters, with an uppercase letter, a lowercase letter, a number and a symbol.</div></div>
+      <div class="field"><label for="password">Password</label>
+        <div class="help" id="pw-rules" style="font-size:.82rem;margin:2px 0 6px;color:var(--muted)">Must be at least 7 characters and include an uppercase letter, a lowercase letter, a number and a symbol (like ! ? # $).</div>
+        <input class="input" id="password" name="password" type="password" autocomplete="new-password" required></div>
       <div class="field"><label for="confirm">Confirm password</label><input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
       <div id="turnstile" style="margin-bottom:14px"></div>
       <button class="btn btn-primary btn-block" type="submit">Create account</button>
