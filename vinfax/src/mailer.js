@@ -9,7 +9,39 @@ if (config.smtp.host) {
     port: config.smtp.port,
     secure: config.smtp.port === 465,
     auth: config.smtp.user ? { user: config.smtp.user, pass: config.smtp.pass } : undefined,
+    // Fail fast instead of hanging if the host blocks outbound SMTP (e.g. Render).
+    connectionTimeout: 10000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
   });
+}
+
+// Many hosts (Render included) block outbound SMTP ports to stop spam, which makes
+// Gmail/SMTP time out. Brevo sends over plain HTTPS, so it works anywhere. If
+// BREVO_API_KEY is set we use it and skip SMTP entirely.
+async function sendViaBrevo({ to, subject, text, html, attachments }) {
+  const body = {
+    sender: { email: config.smtp.from, name: config.siteName },
+    to: [{ email: to }],
+    subject,
+    htmlContent: html || wrap(`<p>${esc(text).replace(/\n/g, '<br>')}</p>`),
+    textContent: text || subject,
+  };
+  if (Array.isArray(attachments) && attachments.length) {
+    const fs = require('fs');
+    const att = attachments
+      .filter((a) => a.path && fs.existsSync(a.path))
+      .map((a) => ({ name: a.filename || 'attachment', content: fs.readFileSync(a.path).toString('base64') }));
+    if (att.length) body.attachment = att;
+  }
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': config.brevo.key, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`Brevo ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+  return true;
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -28,6 +60,16 @@ const button = (href, label) =>
 
 async function send({ to, subject, text, html, attachments }) {
   if (!to) return false;
+  // Prefer the HTTP API (Brevo) when configured — it works on hosts that block SMTP.
+  if (config.brevo.key) {
+    try {
+      await sendViaBrevo({ to, subject, text, html, attachments });
+      return true;
+    } catch (e) {
+      console.error('[mail] failed:', e.message);
+      return false;
+    }
+  }
   if (!transport) {
     // Email isn't set up: print it so you can still see it while testing.
     if (!config.isProduction) console.log(`\n[mail – not sent, SMTP not set up] To: ${to}\nSubject: ${subject}\n${text}\n`);

@@ -8,8 +8,9 @@ const isProduction = env.NODE_ENV === 'production';
 const config = {
   port,
   isProduction,
-  // Demo data / fake payments are only ever allowed outside production.
-  demo: !isProduction,
+  // Demo data / fake payments. Normally only outside production, but you can
+  // deliberately turn it on in production for a test launch with DEMO_MODE=true.
+  demo: !isProduction || String(env.DEMO_MODE || '').toLowerCase() === 'true',
   baseUrl: (env.BASE_URL || `http://localhost:${port}`).replace(/\/$/, ''),
   siteName: env.SITE_NAME || 'VINFAX',
   supportEmail: env.SUPPORT_EMAIL || 'support@example.com',
@@ -96,6 +97,12 @@ const config = {
     pass: env.SMTP_PASS || '',
     from: env.MAIL_FROM || 'no-reply@example.com',
   },
+  // Brevo HTTP email API — used instead of SMTP when BREVO_API_KEY is set.
+  // (SMTP ports are blocked on Render and many other hosts, so this is the
+  // reliable way to send mail in production.)
+  brevo: {
+    key: env.BREVO_API_KEY || '',
+  },
 };
 
 // Is the selected report provider configured with real credentials/endpoints?
@@ -129,7 +136,7 @@ config.features = {
   plate: config.autodev.key ? 'live' : config.demo ? 'demo' : 'off',
   auction: config.auction.url ? 'live' : config.demo ? 'demo' : 'off',
   payments: config.stripe.secret ? 'live' : config.demo ? 'demo' : 'off',
-  email: config.smtp.host ? 'live' : 'off',
+  email: config.brevo.key || config.smtp.host ? 'live' : 'off',
   paypal: config.paypal.clientId && config.paypal.secret ? 'live' : 'off',
 };
 // New accounts must confirm their email before signing in (only when email sending works).
